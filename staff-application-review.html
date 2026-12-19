@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application review · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="dashboard-header"></div>
+  <div class="dashboard-body">
+    <nav id="sidebar"></nav>
+    <main class="dashboard-main">
+      <a class="small-text" href="staff-applications.html">← Back to applications</a>
+      <div class="dashboard-title" style="margin-top: 12px;">
+        <div><h1 id="page-title">Application</h1><p class="light-text small-text" id="page-subtitle"></p></div>
+        <span id="status-badge"></span>
+      </div>
+      <div class="two-columns" style="grid-template-columns: 1fr 360px;">
+        <div class="stack">
+          <div class="card"><h3>Applicant</h3><div id="applicant-details"></div></div>
+          <div class="card"><h3>Home &amp; household</h3><div id="home-details"></div></div>
+          <div class="card"><h3>Experience &amp; references</h3><p class="light-text" id="experience-text"></p><div id="reference-details"></div></div>
+          <div class="card" id="quiz-answers-card"><h3>Eligibility quiz answers</h3><div id="quiz-answers"></div></div>
+        </div>
+        <aside class="stack">
+          <div class="card" style="padding: 14px;" id="pet-card"></div>
+          <div class="card">
+            <h3>Checks</h3>
+            <div id="check-list"></div>
+          </div>
+          <div class="card card-pink">
+            <h3>Your decision</h3>
+            <div class="field">
+              <label for="meet-date">Meet-and-greet date</label>
+              <input type="date" id="meet-date">
+            </div>
+            <div class="field">
+              <label for="reference-check">Reference check</label>
+              <select id="reference-check"><option>Pending</option><option>Passed</option><option>Failed</option><option>Not done</option></select>
+            </div>
+            <div class="field">
+              <label for="staff-note">Note to the applicant (optional)</label>
+              <textarea id="staff-note" placeholder="Shown to the adopter in My Pawberry"></textarea>
+            </div>
+            <div class="stack">
+              <button class="button button-white button-full" id="under-review-button">Mark as under review</button>
+              <div class="row">
+                <button class="button button-white" id="reject-button" style="flex: 1; color: var(--red-text);">Reject</button>
+                <button class="button button-green" id="approve-button" style="flex: 1;">Approve</button>
+              </div>
+              <button class="button button-full hidden" id="complete-adoption-button">Complete adoption (pet goes home)</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/staff-application-review.js"></script>
+</body>
+</html>

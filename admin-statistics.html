@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adoption statistics · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="dashboard-header"></div>
+  <div class="dashboard-body">
+    <nav id="sidebar"></nav>
+    <main class="dashboard-main">
+      <div class="dashboard-title">
+        <div><h1>Adoption Statistics</h1><p class="light-text">Understand adoption outcomes across the platform.</p></div>
+        <span id="date-pill"></span>
+      </div>
+      <div class="card row wrap" style="margin-bottom: 20px; padding: 14px 20px;">
+        <span class="small-text bold-text">View insights for</span>
+        <select id="period-filter" style="width: 180px;"><option value="12">Last 12 months</option><option value="6">Last 6 months</option><option value="3">Last 3 months</option></select>
+        <select id="shelter-filter" style="width: 240px;"></select>
+        <span class="small-text light-text" style="margin-left: auto;" id="updated-text">Updated just now</span>
+      </div>
+      <div class="grid-three" style="margin-bottom: 20px;" id="summary-cards"></div>
+      <div class="two-columns" style="grid-template-columns: 1fr 360px; margin-bottom: 20px;">
+        <div class="card"><div class="eyebrow" id="chart-eyebrow">Last 12 months · All shelters</div><h3>Monthly adoption trends</h3><div id="trend-chart"></div></div>
+        <div class="card"><div class="eyebrow">By species</div><h3>Species-wise adoptions</h3><div id="species-chart"></div></div>
+      </div>
+      <div class="grid-two">
+        <div class="card"><div class="eyebrow">Partner comparison</div><h3>Shelter-wise performance</h3><div id="shelter-bars"></div></div>
+        <div class="card"><div class="eyebrow">Applications</div><h3>Decision outcomes</h3><div id="decision-chart"></div></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin-statistics.js"></script>
+</body>
+</html>

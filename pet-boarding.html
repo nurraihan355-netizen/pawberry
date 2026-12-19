@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet boarding · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="browse-hero">
+    <div class="page-width">
+      <div class="breadcrumb">Pet boarding</div>
+      <h1 style="font-size: 40px;" id="page-title">Going away? Your pet can stay with friends.</h1>
+      <p class="light-text">Leave your adopted pet with the shelter team who already knows them. Daily care logs and photo updates are included.</p>
+    </div>
+  </section>
+
+  <div class="page-width two-columns" style="padding-top: 28px; grid-template-columns: 1fr 360px;">
+    <form id="boarding-form" class="stack">
+      <!-- 1. Pet -->
+      <div class="card">
+        <div class="card-title"><span class="number-circle">1</span><h3>Which pet is staying?</h3><span class="badge badge-pink">Required</span></div>
+        <div class="row wrap" id="pet-choices"></div>
+        <p class="small-text light-text" style="margin-top: 12px;">Only pets adopted through Pawberry can be boarded — our team already knows their history.</p>
+      </div>
+
+      <!-- 2. Dates -->
+      <div class="card">
+        <div class="card-title"><span class="number-circle">2</span><h3>Boarding dates</h3><span class="badge badge-pink">Required</span></div>
+        <div class="grid-two" style="grid-template-columns: 1fr 1fr; align-items: start;">
+          <div class="calendar">
+            <div class="row-between" style="margin-bottom: 8px;">
+              <button type="button" class="icon-button" id="previous-month-button"></button>
+              <strong id="month-title"></strong>
+              <button type="button" class="icon-button" id="next-month-button"></button>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+            <p class="small-text light-text" style="margin: 8px 0 0;">Click the drop-off day, then the pick-up day.</p>
+          </div>
+          <div>
+            <div class="field"><label>Drop-off</label>
+              <div class="row"><input type="text" id="drop-off-date-text" readonly><select id="drop-off-time" style="width: 130px;"><option>9:00 AM</option><option>12:00 PM</option><option>3:00 PM</option></select></div></div>
+            <div class="field"><label>Pick-up</label>
+              <div class="row"><input type="text" id="pick-up-date-text" readonly><select id="pick-up-time" style="width: 130px;"><option>10:00 AM</option><option>1:00 PM</option><option selected>5:00 PM</option></select></div></div>
+            <div class="message-bar message-green small-text" id="space-message"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Care -->
+      <div class="card">
+        <div class="card-title"><span class="number-circle">3</span><h3>Special care instructions</h3><span class="badge badge-pink">Required</span></div>
+        <div class="field"><label for="feeding">Feeding</label><textarea id="feeding" required placeholder="How much, when, and anything to avoid"></textarea></div>
+        <div class="field"><label for="medication">Medication</label><input type="text" id="medication" placeholder="Name, dose and time — or “None”"></div>
+        <span class="field-label">Care needs</span>
+        <div class="chip-list" id="care-needs" style="margin-bottom: 16px;">
+          <button type="button" class="chip">Daily medication</button><button type="button" class="chip">Special diet</button>
+          <button type="button" class="chip">Anxious during storms</button><button type="button" class="chip">Needs 2 walks a day</button>
+          <button type="button" class="chip">Senior care</button><button type="button" class="chip">Separate from cats</button>
+        </div>
+        <div class="field"><label for="notes">Anything else we should know?</label><textarea id="notes"></textarea></div>
+      </div>
+
+      <!-- 4. While away -->
+      <div class="card">
+        <div class="card-title"><span class="number-circle">4</span><h3>While you’re away</h3></div>
+        <div class="grid-two">
+          <div class="field"><label for="emergency-contact">Emergency contact</label><input type="text" id="emergency-contact" required></div>
+          <div class="field"><label for="emergency-phone">Phone</label><input type="tel" id="emergency-phone" required></div>
+        </div>
+        <label class="checkbox-row"><input type="checkbox" id="vet-consent" checked> <span id="vet-consent-text">It’s okay for the shelter vet to treat my pet in an emergency.</span></label>
+        <label class="checkbox-row"><input type="checkbox" id="daily-photo" checked> Send me a daily photo update.</label>
+      </div>
+
+      <div class="field-error hidden" id="error-message"></div>
+      <div class="row" style="justify-content: flex-end;">
+        <a class="button button-white" href="my-pawberry.html">Cancel</a>
+        <button type="submit" class="button">Submit boarding request →</button>
+      </div>
+    </form>
+
+    <aside class="stack" style="position: sticky; top: 100px;">
+      <div class="card" style="padding: 12px;">
+        <div style="height: 180px; border-radius: 12px; overflow: hidden;" id="summary-picture"></div>
+        <div style="padding: 12px 8px 4px;">
+          <h3>Boarding summary</h3>
+          <div class="detail-row"><span>Pet</span><span id="summary-pet">—</span></div>
+          <div class="detail-row"><span>Drop-off</span><span id="summary-drop-off">—</span></div>
+          <div class="detail-row"><span>Pick-up</span><span id="summary-pick-up">—</span></div>
+          <div class="detail-row"><span id="summary-nights-label">0 nights</span><span id="summary-nights-price">$0</span></div>
+          <div class="detail-row"><span>Care log &amp; photo updates</span><span>Included</span></div>
+          <div class="row-between" style="padding-top: 12px; border-top: 1px solid var(--text-main);"><strong>Estimated total</strong><strong style="font-size: 20px;" id="summary-total">$0</strong></div>
+          <p class="small-text light-text" style="margin-top: 6px;">Staff confirm requests within 24 hours. You pay at drop-off.</p>
+        </div>
+      </div>
+      <div class="card card-blue">
+        <h4>What’s included</h4>
+        <div class="stack small-text" style="margin-top: 12px;" id="included-list"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pet-boarding.js"></script>
+</body>
+</html>

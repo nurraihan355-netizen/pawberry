@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vaccination records · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="dashboard-header"></div>
+  <div class="dashboard-body">
+    <nav id="sidebar"></nav>
+    <main class="dashboard-main">
+      <div class="dashboard-title">
+        <div><h1>Vaccination records</h1><p class="light-text">Keep every pet protected — shelter pets and boarding guests.</p></div>
+        <a class="button" href="#add-record-card">+ Add a record</a>
+      </div>
+      <div class="grid-three" style="margin-bottom: 24px;">
+        <div class="stat-card background-red"><div class="stat-number" id="overdue-count">0</div><div class="stat-label">Overdue</div></div>
+        <div class="stat-card background-yellow"><div class="stat-number" id="due-soon-count">0</div><div class="stat-label">Due in the next 30 days</div></div>
+        <div class="stat-card background-green"><div class="stat-number" id="up-to-date-percent">0%</div><div class="stat-label">Pets fully up to date</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="row-between"><h3 style="margin: 0;">Pets in the shelter</h3><span class="badge badge-blue" id="shelter-pet-count"></span></div>
+        <h4 style="margin-top: 18px;">Upcoming</h4>
+        <div id="upcoming-list"></div>
+        <h4 style="margin-top: 22px;">History</h4>
+        <div style="overflow-x: auto;"><table><thead><tr><th>Pet</th><th>Vaccine</th><th>Given</th><th>Next due</th><th>By</th><th>Status</th><th></th></tr></thead><tbody id="history-rows"></tbody></table></div>
+      </div>
+
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="row-between"><h3 style="margin: 0;">Boarding pets</h3><span class="badge badge-blue" id="boarding-pet-count"></span></div>
+        <p class="small-text light-text">Owners send proof of vaccination before a stay.</p>
+        <div style="overflow-x: auto;"><table><thead><tr><th>Pet</th><th>Owner proof</th><th>Vaccine</th><th>Given</th><th>Valid until</th><th>Status</th></tr></thead><tbody id="boarding-rows"></tbody></table></div>
+      </div>
+
+      <div class="card card-blue" id="add-record-card">
+        <h3>Add a vaccination record</h3>
+        <form id="add-record-form" class="grid-four" style="align-items: end; margin-top: 12px;">
+          <div class="field"><label for="record-pet">Pet</label><select id="record-pet"></select></div>
+          <div class="field"><label for="record-vaccine">Vaccine</label><input type="text" id="record-vaccine" placeholder="Rabies" required></div>
+          <div class="field"><label for="record-given">Date given</label><input type="date" id="record-given" required></div>
+          <div class="field"><label for="record-next-due">Next due</label><input type="date" id="record-next-due" required></div>
+          <div class="field"><label for="record-by">Given by</label><input type="text" id="record-by" value="Dr. Noor"></div>
+          <div class="field"><button class="button" type="submit">Save record</button></div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/staff-vaccinations.js"></script>
+</body>
+</html>

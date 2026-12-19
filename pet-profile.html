@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet profile · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <div class="page-width" style="padding-top: 24px;">
+    <div class="breadcrumb" id="breadcrumb"></div>
+
+    <div class="two-columns" style="grid-template-columns: 1fr 380px;">
+      <!-- Left side: pictures and details -->
+      <div>
+        <div id="main-picture-holder"></div>
+        <div class="thumbnail-row" id="thumbnail-row"></div>
+
+        <h2 id="about-title"></h2>
+        <p class="light-text" id="about-text"></p>
+
+        <h3 style="margin-top: 28px;">Personality</h3>
+        <div class="chip-list" id="personality-tags" style="margin-bottom: 14px;"></div>
+        <div id="trait-bars"></div>
+
+        <div class="card card-blue" style="margin-top: 28px;">
+          <div class="row-between" style="margin-bottom: 8px;">
+            <div class="row"><span id="shield-icon"></span><h3 style="margin: 0;">Health &amp; vaccinations</h3></div>
+            <span class="small-text light-text">Updated by shelter staff · 2 days ago</span>
+          </div>
+          <div id="vaccination-list"></div>
+          <div class="chip-list" id="health-tags" style="margin-top: 14px;"></div>
+        </div>
+      </div>
+
+      <!-- Right side: summary card -->
+      <div class="stack">
+        <div class="card">
+          <div class="row-between">
+            <h1 id="pet-name" style="font-size: 40px; margin: 0;"></h1>
+            <span id="pet-status"></span>
+          </div>
+          <p class="light-text" id="pet-breed-and-shelter" style="margin: 12px 0;"></p>
+          <div id="pet-facts"></div>
+          <div class="message-bar background-pink" style="margin: 16px 0;" id="quiz-hint"></div>
+          <a class="button button-full" id="apply-button" href="#"></a>
+          <button class="button button-white button-full" id="save-button" style="margin-top: 12px;"></button>
+          <p class="small-text light-text" style="text-align: center; margin-top: 14px;">Sign in → match quiz → application → eligibility quiz. Takes about 15 minutes.</p>
+        </div>
+        <div class="card" style="padding: 18px;">
+          <div class="row">
+            <span class="number-circle" style="width: 40px; height: 40px;" id="building-icon"></span>
+            <div>
+              <div class="bold-text small-text" id="shelter-name"></div>
+              <div class="small-text light-text" id="shelter-details"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pet-profile.js"></script>
+</body>
+</html>

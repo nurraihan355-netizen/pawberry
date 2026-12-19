@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adoption applications · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="dashboard-header"></div>
+  <div class="dashboard-body">
+    <nav id="sidebar"></nav>
+    <main class="dashboard-main">
+      <div class="dashboard-title"><div><h1>Adoption applications</h1><p class="light-text">Review every application for pets at your shelter.</p></div></div>
+      <div class="grid-three" style="margin-bottom: 24px;">
+        <div class="stat-card background-yellow"><div class="stat-number" id="pending-count">0</div><div class="stat-label">Pending review</div></div>
+        <div class="stat-card background-green"><div class="stat-number" id="approved-count">0</div><div class="stat-label">Approved this month</div></div>
+        <div class="stat-card background-red"><div class="stat-number" id="rejected-count">0</div><div class="stat-label">Rejected this month</div></div>
+      </div>
+      <div class="row-between wrap" style="margin-bottom: 14px;">
+        <div class="tab-row" id="status-tabs" style="margin: 0;">
+          <button class="chip selected" data-value="All">All</button>
+          <button class="chip" data-value="Pending">Pending</button>
+          <button class="chip" data-value="Under review">Under review</button>
+          <button class="chip" data-value="Approved">Approved</button>
+          <button class="chip" data-value="Rejected">Rejected</button>
+        </div>
+        <input type="text" id="search-box" placeholder="Search applicant or pet" style="width: 260px;">
+      </div>
+      <div class="table-card">
+        <table>
+          <thead><tr><th>Applicant</th><th>Pet</th><th>Home</th><th>Quiz score</th><th>Submitted</th><th>Status</th><th></th></tr></thead>
+          <tbody id="application-rows"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/staff-applications.js"></script>
+</body>
+</html>

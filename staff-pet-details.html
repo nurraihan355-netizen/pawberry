@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet details · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="dashboard-header"></div>
+  <div class="dashboard-body">
+    <nav id="sidebar"></nav>
+    <main class="dashboard-main">
+      <a class="small-text" href="staff-pets.html">← Back to pet profiles</a>
+      <div class="card" style="background: var(--pink); border: none; margin-top: 16px; display: grid; grid-template-columns: 190px 1fr; gap: 26px; align-items: center;">
+        <div style="height: 180px; border-radius: 90px 90px 14px 14px; overflow: hidden; background: #f2d8b6;" id="cover-photo"></div>
+        <div>
+          <span id="status-badge"></span>
+          <h1 style="font-size: 40px; margin: 8px 0 4px;" id="pet-name"></h1>
+          <p class="serif-italic" style="font-size: 20px;" id="pet-details"></p>
+          <div class="chip-list" id="pet-tags" style="margin-bottom: 16px;"></div>
+          <div class="row wrap">
+            <a class="button" id="edit-button" href="#">Edit profile</a>
+            <a class="button button-white" href="staff-vaccinations.html">Vaccination history</a>
+            <a class="button button-white" href="staff-care-log.html">Daily care log</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-columns" style="grid-template-columns: 1fr 340px; margin-top: 20px;">
+        <div class="stack">
+          <div class="card">
+            <div class="card-title"><span class="number-circle pink">01</span><h3>Medication</h3></div>
+            <table><thead><tr><th>Medication</th><th>Dose</th><th>When</th><th>Course</th><th>Status</th><th></th></tr></thead><tbody id="medication-rows"></tbody></table>
+            <button class="text-button small-text" id="add-medication-button" style="margin-top: 10px;">+ Add medication</button>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="number-circle">02</span><h3>Food plan</h3></div>
+            <div class="grid-three" id="food-plan" style="gap: 12px;"></div>
+            <div class="grid-two small-text" style="margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;">
+              <div><div class="light-text">Allergies and dislikes</div><strong id="allergies"></strong></div>
+              <div><div class="light-text">Water and treats</div><strong id="water-and-treats"></strong></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="number-circle pink">03</span><h3>Exercise &amp; enrichment</h3></div>
+            <div id="exercise-list"></div>
+          </div>
+        </div>
+        <aside class="stack">
+          <div class="card"><h3 id="about-title">About</h3><div id="about-facts"></div></div>
+          <div class="card background-blue" style="border: none;" id="next-vaccination"></div>
+          <div class="card">
+            <h3>Staff notes</h3>
+            <p class="small-text light-text" id="staff-notes"></p>
+            <button class="text-button small-text" id="edit-notes-button">Edit notes</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/staff-pet-details.js"></script>
+</body>
+</html>

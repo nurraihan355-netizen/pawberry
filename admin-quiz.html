@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz question management · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="dashboard-header"></div>
+  <div class="dashboard-body">
+    <nav id="sidebar"></nav>
+    <main class="dashboard-main">
+      <div class="dashboard-title">
+        <div><h1>Quiz Question Management</h1><p class="light-text">Curate a thoughtful adopter eligibility quiz.</p></div>
+        <span id="date-pill"></span>
+      </div>
+      <div class="card card-pink" style="margin-bottom: 20px;">
+        <div class="eyebrow">Demo generator</div>
+        <h3>Create thoughtful questions in seconds</h3>
+        <p class="small-text light-text">Generate realistic sample questions, then edit wording, answers and points before adopters see them.</p>
+        <form id="generator-form" class="grid-four" style="align-items: end; margin-top: 12px;">
+          <div class="field"><label for="generator-topic">Topic</label><select id="generator-topic"><option>Responsible pet care</option><option>Home safety</option><option>Daily routine</option><option>Health and vet care</option></select></div>
+          <div class="field"><label for="generator-category">Category</label><select id="generator-category"><option>Pet care</option><option>Lifestyle</option><option>Home environment</option></select></div>
+          <div class="field"><label for="generator-count">Questions</label><select id="generator-count"><option>1</option><option selected>2</option><option>3</option></select></div>
+          <div class="field"><button class="button" type="submit">Generate questions</button></div>
+        </form>
+      </div>
+      <div class="row-between" style="margin-bottom: 14px;">
+        <div><h3 style="margin: 0;" id="question-count">0 eligibility questions</h3><div class="small-text light-text" id="points-text"></div></div>
+        <button class="button" id="add-question-button">Add question</button>
+      </div>
+      <div id="question-list"></div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin-quiz.js"></script>
+</body>
+</html>

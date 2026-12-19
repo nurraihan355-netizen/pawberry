@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eligibility quiz · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <div class="page-width" style="padding-top: 30px;">
+    <div class="eyebrow" id="small-title">Adoption application</div>
+    <h1 style="font-size: 34px;">Last step: the eligibility quiz</h1>
+    <p class="light-text" id="intro-text">Before you submit, answer the shelter’s eligibility questions. They’re written by Pawberry admins to make sure every adoption is safe and lasting.</p>
+
+    <div class="two-columns" style="grid-template-columns: 1fr 380px;">
+      <div>
+        <div class="stepper">
+          <div class="stepper-item done"><span class="number-circle" id="check-one"></span>About you</div>
+          <div class="stepper-item done"><span class="number-circle" id="check-two"></span>Your home</div>
+          <div class="stepper-item done"><span class="number-circle" id="check-three"></span>Experience</div>
+          <div class="stepper-item current"><span class="number-circle">4</span>Eligibility quiz</div>
+        </div>
+
+        <div class="row-between small-text" style="margin-bottom: 8px;">
+          <strong id="answered-count">0 of 0 answered</strong>
+          <span class="light-text">About 4 minutes</span>
+        </div>
+        <div class="progress-bar" style="margin-bottom: 18px;"><div id="answered-bar" style="width: 0%;"></div></div>
+
+        <div id="question-list"></div>
+
+        <div class="card">
+          <h4>Before you submit</h4>
+          <label class="checkbox-row"><input type="checkbox" id="honest-checkbox"> My answers are honest and complete.</label>
+          <label class="checkbox-row"><input type="checkbox" id="share-checkbox"> I understand the shelter will see my answers and score with my application.</label>
+        </div>
+        <div class="field-error hidden" id="error-message"></div>
+        <div class="row-between" style="margin-top: 18px;">
+          <a class="button button-white" href="#" id="back-button">Back to experience</a>
+          <button class="button" id="submit-button">Submit application →</button>
+        </div>
+      </div>
+
+      <aside class="stack" style="position: sticky; top: 100px;">
+        <div class="card" style="padding: 16px;">
+          <div class="row" id="pet-summary"></div>
+        </div>
+        <div class="card">
+          <div class="row-between"><div class="row"><span id="shield-icon"></span><h4 style="margin: 0;">Your eligibility result</h4></div><span id="result-badge"></span></div>
+          <div style="margin: 10px 0;"><span style="font-size: 40px; font-weight: 700;" id="total-score">0</span> <span class="light-text">/ 100</span></div>
+          <div id="category-scores"></div>
+          <div class="message-bar message-green small-text" id="result-message" style="margin: 14px 0 0;"></div>
+        </div>
+        <div class="card card-pink">
+          <h4>Why we ask</h4>
+          <p class="small-text light-text">Pawberry admins write these questions and decide how much each answer counts. Your score helps staff review your application fairly — it’s one part of the decision, alongside your meet-and-greet.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/eligibility-quiz.js"></script>
+</body>
+</html>

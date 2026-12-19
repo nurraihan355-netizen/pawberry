@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find your match · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-width">
+      <a class="logo" href="index.html">pawberry</a>
+      <a class="small-text" href="find-a-pet.html">← Back to browsing</a>
+    </div>
+  </header>
+
+  <section class="browse-hero">
+    <div class="page-width">
+      <div class="eyebrow">A little about you. A lifetime of love.</div>
+      <h1>Let’s find your kind of best friend.</h1>
+      <p class="light-text">Tell us about your world, and we’ll help you find a pet who feels right at home in it.</p>
+      <div class="row small-text" style="margin-top: 16px;">
+        <span class="badge" style="padding: 6px 14px;">4 sections · About 5 minutes</span>
+        <span class="light-text">All questions are required unless marked optional.</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-width two-columns" style="padding-top: 30px;">
+    <form id="match-quiz-form" class="stack">
+
+      <!-- Section 1 -->
+      <div class="card">
+        <div class="card-title"><span class="number-circle">01</span><div><h3>Your future friend</h3><div class="small-text light-text">Let’s start with the little someone you have in mind.</div></div></div>
+        <div class="grid-two">
+          <div class="field">
+            <label for="pet-type">What kind of pet are you looking for?</label>
+            <select id="pet-type"><option value="Dog">Dog</option><option value="Cat">Cat</option><option value="Rabbit">Rabbit</option><option value="Bird">Bird</option><option value="Any">Open to any pet</option></select>
+            <div class="field-help">Choose from Dog, Cat, Rabbit, or Bird.</div>
+          </div>
+          <div class="field">
+            <label for="breeds">Preferred breeds (optional)</label>
+            <input type="text" id="breeds" placeholder="Golden retriever, Labrador">
+            <div class="field-help">Leave blank if you’re open to any breed.</div>
+          </div>
+          <div class="field">
+            <span class="field-label">Preferred age</span>
+            <div class="grid-four" id="age-options" style="gap: 8px;">
+              <button type="button" class="chip">Young</button><button type="button" class="chip selected">Adult</button><button type="button" class="chip">Senior</button><button type="button" class="chip">Any age</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">Preferred size</span>
+            <div class="grid-four" id="size-options" style="gap: 8px;">
+              <button type="button" class="chip">Small</button><button type="button" class="chip selected">Medium</button><button type="button" class="chip">Large</button><button type="button" class="chip">Any size</button>
+            </div>
+          </div>
+        </div>
+        <span class="field-label">What personality would fit your life? (optional · choose any)</span>
+        <div class="grid-four" id="personality-options" style="gap: 8px;">
+          <button type="button" class="chip chip-pink selected">Affectionate</button><button type="button" class="chip chip-pink selected">Playful</button>
+          <button type="button" class="chip chip-pink">Calm</button><button type="button" class="chip chip-pink">Independent</button>
+        </div>
+      </div>
+
+      <!-- Section 2 -->
+      <div class="card">
+        <div class="card-title"><span class="number-circle pink">02</span><div><h3>Your home &amp; household</h3><div class="small-text light-text">Every home is different. Help us understand yours.</div></div></div>
+        <div class="grid-two">
+          <div class="field">
+            <label for="location">Where do you live?</label>
+            <input type="text" id="location" value="Austin, TX · 78701" required>
+            <div class="field-help">We’ll look for adoptable pets nearby.</div>
+          </div>
+          <div class="field">
+            <label for="home-type">What type of home do you have?</label>
+            <select id="home-type"><option>Apartment</option><option>House with yard</option><option>House, no yard</option><option>Townhouse</option></select>
+          </div>
+          <div class="field">
+            <label for="pets-allowed">Are pets allowed where you live?</label>
+            <select id="pets-allowed"><option>Yes — I have permission</option><option>Yes — I own my home</option><option>Waiting for approval</option><option>No</option></select>
+          </div>
+          <div class="field">
+            <label for="outdoor-space">What outdoor space is available?</label>
+            <select id="outdoor-space"><option>Shared outdoor space</option><option>Private fenced yard</option><option>Balcony only</option><option>None</option></select>
+          </div>
+          <div class="field">
+            <label for="children">Do any children live with you?</label>
+            <select id="children"><option>Yes — ages 6–12</option><option>Yes — under 6</option><option>Yes — teenagers</option><option>No</option></select>
+          </div>
+          <div class="field">
+            <span class="field-label">Are you already a pet parent?</span>
+            <div class="grid-two" id="pet-parent-options" style="gap: 8px;">
+              <button type="button" class="option-button selected" data-value="Yes"><span class="option-dot"></span>Yes</button>
+              <button type="button" class="option-button" data-value="No"><span class="option-dot"></span>No</button>
+            </div>
+          </div>
+        </div>
+        <div class="field" id="current-pets-field">
+          <label for="current-pets">Tell us about your current pets</label>
+          <input type="text" id="current-pets" value="1 adult cat · comfortable around dogs">
+        </div>
+      </div>
+
+      <!-- Section 3 -->
+      <div class="card">
+        <div class="card-title"><span class="number-circle">03</span><div><h3>Your everyday rhythm</h3><div class="small-text light-text">A good match fits your time, energy, and care routine.</div></div></div>
+        <div class="grid-two">
+          <div class="field">
+            <label for="daily-time">How much time can you give your pet daily?</label>
+            <select id="daily-time"><option>Less than 1 hour each day</option><option selected>2–4 hours each day</option><option>More than 4 hours each day</option></select>
+            <div class="field-help">Include play, walks, training, and companionship.</div>
+          </div>
+          <div class="field">
+            <label for="alone-time">How long would your pet be alone?</label>
+            <select id="alone-time"><option>Less than 4 hours</option><option selected>4–6 hours on a typical day</option><option>6–8 hours</option><option>More than 8 hours</option></select>
+            <div class="field-help">Think about work, travel, and your usual routine.</div>
+          </div>
+        </div>
+        <span class="field-label">How would you describe your activity level?</span>
+        <div class="grid-three" id="activity-options" style="gap: 8px;">
+          <button type="button" class="option-button" data-value="Relaxed"><span class="option-dot"></span>Relaxed</button>
+          <button type="button" class="option-button selected" data-value="Moderately active"><span class="option-dot"></span>Moderately active</button>
+          <button type="button" class="option-button" data-value="Very active"><span class="option-dot"></span>Very active</button>
+        </div>
+        <div class="field-help" style="margin-bottom: 16px;">Think about the walks, playtime, or enrichment you can consistently offer.</div>
+        <div class="field">
+          <label for="grooming">How much grooming &amp; daily maintenance can you manage?</label>
+          <select id="grooming"><option>Low — occasional brushing</option><option selected>Moderate — regular brushing, cleaning, and scheduled grooming</option><option>High — daily grooming is fine</option></select>
+          <div class="field-help">Consider coat care, habitat cleaning, feeding routines, and ongoing daily upkeep.</div>
+        </div>
+      </div>
+
+      <!-- Section 4 -->
+      <div class="card">
+        <div class="card-title"><span class="number-circle pink">04</span><div><h3>Ready for the long run</h3><div class="small-text light-text">Let’s plan for the happy moments and the unexpected ones.</div></div></div>
+        <div class="grid-two">
+          <div class="field">
+            <label for="budget">What monthly pet-care budget works for you?</label>
+            <select id="budget"><option>Under $150 / month</option><option selected>$150–300 / month</option><option>$300+ / month</option></select>
+            <div class="field-help">For food, routine vet care, grooming, and supplies.</div>
+          </div>
+          <div class="field">
+            <label for="experience">How experienced are you with pets?</label>
+            <select id="experience"><option>This would be my first pet</option><option selected>I’ve cared for pets before</option><option>Very experienced</option></select>
+          </div>
+        </div>
+        <span class="field-label">Could you cover unexpected vet expenses?</span>
+        <div class="grid-three" id="vet-cover-options" style="gap: 8px; margin-bottom: 16px;">
+          <button type="button" class="option-button selected" data-value="Yes, I’m prepared"><span class="option-dot"></span>Yes, I’m prepared</button>
+          <button type="button" class="option-button" data-value="I’m building a fund"><span class="option-dot"></span>I’m building a fund</button>
+          <button type="button" class="option-button" data-value="I’d need support"><span class="option-dot"></span>I’d need support</button>
+        </div>
+        <span class="field-label">Can you commit to training, vet visits, and long-term care?</span>
+        <div class="grid-three" id="commitment-options" style="gap: 8px;">
+          <button type="button" class="option-button selected" data-value="Yes, I’m ready"><span class="option-dot"></span>Yes, I’m ready</button>
+          <button type="button" class="option-button" data-value="With some guidance"><span class="option-dot"></span>With some guidance</button>
+          <button type="button" class="option-button" data-value="Not right now"><span class="option-dot"></span>Not right now</button>
+        </div>
+      </div>
+
+      <p class="small-text light-text">Your answers help tailor your matches. No income documents needed.</p>
+      <div class="row-between">
+        <span class="small-text light-text">You can update your preferences anytime.</span>
+        <button class="button" type="submit" style="padding: 14px 40px;">Find my matches →</button>
+      </div>
+      <p class="small-text light-text">Meet your matches, then connect with their shelter to learn more.</p>
+    </form>
+
+    <!-- Sidebar -->
+    <aside class="stack">
+      <div class="card card-blue" style="background: var(--blue);">
+        <img src="images/dog-and-cat.jpg" alt="" style="border-radius: 12px; height: 200px; width: 100%; object-fit: cover;">
+        <h3 style="margin-top: 18px;">A match, not just a filter.</h3>
+        <p class="small-text light-text">The best friendships begin with understanding each other.</p>
+        <div class="eyebrow" style="margin-top: 20px;">What we’ll consider</div>
+        <div class="stack small-text">
+          <div class="row" style="align-items: flex-start;"><span>01</span><div><strong>Your preferences</strong><div class="light-text">Species, breed, age, and size</div></div></div>
+          <div class="row" style="align-items: flex-start;"><span>02</span><div><strong>Your home</strong><div class="light-text">Space, children, and other pets</div></div></div>
+          <div class="row" style="align-items: flex-start;"><span>03</span><div><strong>Your routine</strong><div class="light-text">Time, activity, and daily care</div></div></div>
+          <div class="row" style="align-items: flex-start;"><span>04</span><div><strong>Your readiness</strong><div class="light-text">Budget and long-term support</div></div></div>
+        </div>
+        <p class="small-text" style="margin-top: 22px;">No perfect answers. Just an honest start to finding the right fit for both of you.</p>
+      </div>
+      <div class="card" style="background: var(--pink); border-color: var(--pink);">
+        <h4>A starting point, not a promise.</h4>
+        <p class="small-text light-text">Your matches are suggestions. A shelter will help you explore each pet’s needs and decide together if it’s a good fit.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/match-quiz.js"></script>
+</body>
+</html>

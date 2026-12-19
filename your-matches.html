@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your matches · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section style="background: var(--blue-soft); padding: 36px 0 40px;">
+    <div class="page-width row-between" style="align-items: flex-start;">
+      <div>
+        <div class="breadcrumb" style="color: var(--text-main);">Your matches · based on your quiz</div>
+        <h1 style="font-size: 40px;">Meet the pets who fit your life.</h1>
+        <p class="light-text">We compared your answers about home, routine and readiness with each pet’s personality profile.</p>
+        <div class="chip-list" id="answer-summary" style="margin-top: 14px;"></div>
+      </div>
+      <div class="message-bar message-green" id="eligibility-box" style="max-width: 310px; align-items: flex-start; padding: 18px;"></div>
+    </div>
+  </section>
+
+  <div class="page-width" style="padding-top: 34px;">
+    <div id="top-match"></div>
+
+    <div class="row-between" style="margin: 34px 0 16px;">
+      <h2 style="margin: 0;">More great matches</h2>
+      <span class="small-text light-text">Sorted by match score</span>
+    </div>
+    <div class="grid-three" id="more-matches"></div>
+    <p class="light-text small-text row" style="margin-top: 22px;"><span id="help-icon"></span> Matches are suggestions — a shelter team member reviews every application personally.</p>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/your-matches.js"></script>
+</body>
+</html>

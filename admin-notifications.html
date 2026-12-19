@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="dashboard-header"></div>
+  <div class="dashboard-body">
+    <nav id="sidebar"></nav>
+    <main class="dashboard-main">
+      <div class="dashboard-title">
+        <div><h1>Notifications</h1><p class="light-text">Stay on top of activity requiring your attention.</p></div>
+        <span id="date-pill"></span>
+      </div>
+      <div class="row-between" style="margin-bottom: 14px;">
+        <div class="tab-row" id="filter-tabs" style="margin: 0;"><button class="chip selected" data-value="All">All</button><button class="chip" data-value="Unread" id="unread-tab">Unread</button></div>
+        <button class="button button-white" id="mark-all-button">Mark all as read</button>
+      </div>
+      <div class="card" style="padding: 8px 22px;" id="notification-list"></div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin-notifications.js"></script>
+</body>
+</html>
