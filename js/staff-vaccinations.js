@@ -49,7 +49,7 @@ function showVaccinations() {
     return "<tr><td><strong>" + safeText(record.pet.name) + "</strong></td><td>" + safeText(record.vaccine.name) + "</td>" +
       "<td>" + formatDate(record.vaccine.given) + "</td><td>" + formatDate(record.vaccine.nextDue) + "</td><td>" + safeText(record.vaccine.by) + "</td>" +
       "<td>" + createBadge(record.status) + "</td>" +
-      '<td><button class="icon-button" data-delete-pet="' + record.pet.id + '" data-delete-index="' + record.index + '" title="Delete">' + getIcon("trash", "icon-small") + "</button></td></tr>";
+      '<td><button class="icon-button" data-delete-pet="' + record.pet.id + '" data-delete-index="' + record.index + '" title="Delete" aria-label="Delete">' + getIcon("trash", "icon-small") + "</button></td></tr>";
   }).join("");
 
   /* Boarding pets (owner proof) */

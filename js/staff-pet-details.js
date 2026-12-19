@@ -30,7 +30,7 @@ function showPetDetails() {
       return "<tr><td><strong>" + safeText(medication.name) + '</strong><div class="person-email">' + safeText(medication.instructions) + "</div></td>" +
         "<td>" + safeText(medication.dose) + "</td><td>" + safeText(medication.when) + "</td><td>" + safeText(medication.course) + "</td>" +
         "<td>" + createBadge(medication.status) + "</td>" +
-        '<td><button class="icon-button" data-remove-medication="' + index + '" title="Remove">' + getIcon("trash", "icon-small") + "</button></td></tr>";
+        '<td><button class="icon-button" data-remove-medication="' + index + '" title="Remove" aria-label="Remove">' + getIcon("trash", "icon-small") + "</button></td></tr>";
     }).join("");
   document.querySelectorAll("[data-remove-medication]").forEach(function (button) {
     button.addEventListener("click", function () {

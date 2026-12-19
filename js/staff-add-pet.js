@@ -147,7 +147,7 @@ function showPhotoPreviews() {
   const previewRow = document.getElementById("photo-preview");
   previewRow.innerHTML = uploadedPhotos.map(function (photo, index) {
     return '<div style="position: relative;"><img src="' + photo + '" alt="">' +
-      '<button type="button" class="heart-button" style="width: 24px; height: 24px; top: 4px; right: 4px;" data-remove-photo="' + index + '" title="Remove">' + getIcon("close", "icon-small") + "</button>" +
+      '<button type="button" class="heart-button" style="width: 24px; height: 24px; top: 4px; right: 4px;" data-remove-photo="' + index + '" title="Remove" aria-label="Remove">' + getIcon("close", "icon-small") + "</button>" +
       (index === 0 ? '<span class="badge" style="position: absolute; left: 4px; bottom: 4px;">Cover</span>' : "") + "</div>";
   }).join("");
   previewRow.querySelectorAll("[data-remove-photo]").forEach(function (button) {

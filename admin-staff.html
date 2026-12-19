@@ -21,9 +21,9 @@
         <button class="button" id="add-staff-button">Add staff</button>
       </div>
       <div class="row wrap" style="margin-bottom: 14px;">
-        <input type="text" id="search-box" placeholder="Search name or email" style="width: 260px;">
-        <select id="shelter-filter" style="width: 240px;"></select>
-        <select id="status-filter" style="width: 150px;"><option>All statuses</option><option>Active</option><option>Inactive</option></select>
+        <input type="text" id="search-box" aria-label="Search staff" placeholder="Search name or email" style="width: 260px;">
+        <select id="shelter-filter" aria-label="Filter by shelter" style="width: 240px;"></select>
+        <select id="status-filter" aria-label="Filter by status" style="width: 150px;"><option>All statuses</option><option>Active</option><option>Inactive</option></select>
       </div>
       <div class="table-card">
         <table><thead><tr><th>Name</th><th>Email</th><th>Assigned shelter</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody id="staff-rows"></tbody></table>

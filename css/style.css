@@ -150,6 +150,9 @@ input[type="number"], input[type="date"], input[type="time"], select, textarea {
 }
 textarea { min-height: 80px; resize: vertical; }
 input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue-border); border-color: var(--navy); }
+/* A clear ring shows which button or link the keyboard is on */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.search-box .search-field:focus-within { background: var(--blue-soft); border-radius: 12px; }
 .field { margin-bottom: 16px; }
 .field-help { font-size: 11px; color: var(--text-light); margin-top: 4px; }
 .field-error { font-size: 12px; color: var(--red-text); margin-top: 4px; }

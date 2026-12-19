@@ -39,7 +39,7 @@ function showStaff() {
       return '<tr><td><span class="row"><span class="avatar" style="width: 32px; height: 32px; font-size: 11px;">' + getInitials(getFullName(person)) + "</span><strong>" + safeText(getFullName(person)) + "</strong></span></td>" +
         '<td class="light-text">' + safeText(person.email) + "</td><td>" + safeText(shelter ? shelter.name : "Not assigned") + "</td><td>" + safeText(person.jobTitle) + "</td>" +
         "<td>" + createBadge(person.status) + "</td>" +
-        '<td><span class="row"><button class="icon-button" data-edit="' + person.id + '" title="Edit">' + getIcon("edit", "icon-small") + "</button>" +
+        '<td><span class="row"><button class="icon-button" data-edit="' + person.id + '" title="Edit" aria-label="Edit">' + getIcon("edit", "icon-small") + "</button>" +
         '<button class="button button-small button-white" data-toggle="' + person.id + '">' + (isActive ? "Deactivate" : "Activate") + "</button></span></td></tr>";
     }).join("");
 

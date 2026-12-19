@@ -33,18 +33,18 @@
         <div class="grid-two" style="grid-template-columns: 1fr 1fr; align-items: start;">
           <div class="calendar">
             <div class="row-between" style="margin-bottom: 8px;">
-              <button type="button" class="icon-button" id="previous-month-button"></button>
+              <button type="button" class="icon-button" id="previous-month-button" aria-label="Previous month"></button>
               <strong id="month-title"></strong>
-              <button type="button" class="icon-button" id="next-month-button"></button>
+              <button type="button" class="icon-button" id="next-month-button" aria-label="Next month"></button>
             </div>
             <div class="calendar-grid" id="calendar-grid"></div>
             <p class="small-text light-text" style="margin: 8px 0 0;">Click the drop-off day, then the pick-up day.</p>
           </div>
           <div>
             <div class="field"><label>Drop-off</label>
-              <div class="row"><input type="text" id="drop-off-date-text" readonly><select id="drop-off-time" style="width: 130px;"><option>9:00 AM</option><option>12:00 PM</option><option>3:00 PM</option></select></div></div>
+              <div class="row"><input type="text" id="drop-off-date-text" aria-label="Drop-off date" readonly><select id="drop-off-time" aria-label="Drop-off time" style="width: 130px;"><option>9:00 AM</option><option>12:00 PM</option><option>3:00 PM</option></select></div></div>
             <div class="field"><label>Pick-up</label>
-              <div class="row"><input type="text" id="pick-up-date-text" readonly><select id="pick-up-time" style="width: 130px;"><option>10:00 AM</option><option>1:00 PM</option><option selected>5:00 PM</option></select></div></div>
+              <div class="row"><input type="text" id="pick-up-date-text" aria-label="Pick-up date" readonly><select id="pick-up-time" aria-label="Pick-up time" style="width: 130px;"><option>10:00 AM</option><option>1:00 PM</option><option selected>5:00 PM</option></select></div></div>
             <div class="message-bar message-green small-text" id="space-message"></div>
           </div>
         </div>

@@ -21,9 +21,9 @@
         <button class="button button-white" id="export-button">Export users</button>
       </div>
       <div class="row wrap" style="margin-bottom: 14px;">
-        <input type="text" id="search-box" placeholder="Search users" style="width: 260px;">
-        <select id="role-filter" style="width: 170px;"><option value="All">All roles</option><option value="adopter">Adopter</option><option value="staff">Shelter Staff</option><option value="admin">Admin</option></select>
-        <select id="status-filter" style="width: 170px;"><option>All statuses</option><option>Active</option><option>Suspended</option><option>Inactive</option></select>
+        <input type="text" id="search-box" aria-label="Search users" placeholder="Search users" style="width: 260px;">
+        <select id="role-filter" aria-label="Filter by role" style="width: 170px;"><option value="All">All roles</option><option value="adopter">Adopter</option><option value="staff">Shelter Staff</option><option value="admin">Admin</option></select>
+        <select id="status-filter" aria-label="Filter by status" style="width: 170px;"><option>All statuses</option><option>Active</option><option>Suspended</option><option>Inactive</option></select>
       </div>
       <div class="table-card">
         <table><thead><tr><th>User name</th><th>Email</th><th>Role</th><th>Registration date</th><th>Account status</th><th>Actions</th></tr></thead><tbody id="user-rows"></tbody></table>

@@ -334,7 +334,7 @@ function showPublicHeader(activePage, useHomeMenu) {
     menuLinks = [["find-a-pet", "find-a-pet.html", "Find a pet"], ["match-quiz", "match-quiz.html", "Match quiz"], ["pet-boarding", "pet-boarding.html", "Pet boarding"], ["happy-tails", "index.html#happy-tails", "Happy tails"]];
   }
   const menuHtml = menuLinks.map(function (link) {
-    const activeClass = link[0] === activePage ? ' class="active"' : "";
+    const activeClass = link[0] === activePage ? ' class="active" aria-current="page"' : "";
     return '<a href="' + link[1] + '"' + activeClass + ">" + link[2] + "</a>";
   }).join("");
 
@@ -350,12 +350,12 @@ function showPublicHeader(activePage, useHomeMenu) {
       return application.userId === user.id && application.status !== "Under review" && application.status !== "Pending";
     });
     actionsHtml =
-      '<a class="icon-button" href="my-pawberry.html" title="Notifications">' + getIcon("bell") + (hasNews ? '<span class="notification-dot"></span>' : "") + "</a>" +
+      '<a class="icon-button" href="my-pawberry.html" title="Notifications" aria-label="Notifications">' + getIcon("bell") + (hasNews ? '<span class="notification-dot"></span>' : "") + "</a>" +
       '<a class="button button-blue" href="my-pawberry.html">My Pawberry</a>' +
-      '<button class="avatar" id="avatar-button" title="Sign out">' + getInitials(getFullName(user)) + "</button>";
+      '<button class="avatar" id="avatar-button" title="Sign out" aria-label="Sign out">' + getInitials(getFullName(user)) + "</button>";
   } else {
     actionsHtml = '<a class="button" href="' + getHomePageForRole(user.role) + '">Go to dashboard</a>' +
-      '<button class="avatar avatar-dark" id="avatar-button" title="Sign out">' + getInitials(getFullName(user)) + "</button>";
+      '<button class="avatar avatar-dark" id="avatar-button" title="Sign out" aria-label="Sign out">' + getInitials(getFullName(user)) + "</button>";
   }
 
   // Extra links that only show inside the phone menu (the header buttons are hidden on phones).
@@ -441,9 +441,9 @@ function showStaffLayout(activePage) {
   document.getElementById("dashboard-header").innerHTML =
     '<div class="dashboard-header">' + logoHtml +
     '<div class="row"><span class="badge badge-blue">Shelter staff</span>' +
-    '<button class="avatar avatar-dark" id="avatar-button" title="Sign out">' + getInitials(getFullName(user)) + "</button></div></div>";
+    '<button class="avatar avatar-dark" id="avatar-button" title="Sign out" aria-label="Sign out">' + getInitials(getFullName(user)) + "</button></div></div>";
   document.getElementById("sidebar").innerHTML = links.map(function (link) {
-    return '<a href="' + link[1] + '"' + (link[0] === activePage ? ' class="active"' : "") + ">" + getIcon(link[2]) + link[3] + "</a>";
+    return '<a href="' + link[1] + '"' + (link[0] === activePage ? ' class="active" aria-current="page"' : "") + ">" + getIcon(link[2]) + link[3] + "</a>";
   }).join("") + '<a href="index.html">' + getIcon("eye") + "View public website</a>";
   document.getElementById("sidebar").className = "sidebar";
   document.getElementById("avatar-button").addEventListener("click", function () {
@@ -473,7 +473,7 @@ function showAdminLayout(activePage) {
   const fullName = getFullName(user);
   document.getElementById("dashboard-header").innerHTML =
     '<div class="dashboard-header">' + logoHtml +
-    '<div class="row"><a class="icon-button" href="admin-notifications.html">' + getIcon("bell") + (unreadCount > 0 ? '<span class="notification-dot"></span>' : "") + "</a>" +
+    '<div class="row"><a class="icon-button" href="admin-notifications.html" aria-label="Notifications">' + getIcon("bell") + (unreadCount > 0 ? '<span class="notification-dot"></span>' : "") + "</a>" +
     '<span class="badge badge-blue">Admin</span>' +
     '<span class="avatar avatar-dark">' + getInitials(fullName) + "</span>" +
     '<div class="hide-on-phone"><div class="bold-text">' + safeText(fullName) + '</div><div class="small-text light-text">Platform admin</div></div></div></div>';
@@ -483,7 +483,7 @@ function showAdminLayout(activePage) {
     '<div class="sidebar-profile"><span class="avatar">' + getInitials(fullName) + '</span><div><div class="bold-text">' + safeText(fullName) + '</div><div class="small-text" style="opacity:0.7">ADMIN</div></div></div>' +
     links.map(function (link) {
       const countHtml = link[0] === "notifications" && unreadCount > 0 ? '<span class="count-dot">' + unreadCount + "</span>" : "";
-      return '<a href="' + link[1] + '"' + (link[0] === activePage ? ' class="active"' : "") + ">" + getIcon(link[2]) + link[3] + countHtml + "</a>";
+      return '<a href="' + link[1] + '"' + (link[0] === activePage ? ' class="active" aria-current="page"' : "") + ">" + getIcon(link[2]) + link[3] + countHtml + "</a>";
     }).join("") +
     '<div class="sidebar-bottom"><a href="#" id="sign-out-link">' + getIcon("logout") + "Log out</a></div>";
   document.getElementById("sign-out-link").addEventListener("click", function (event) {
@@ -544,9 +544,9 @@ function createPetCardHtml(pet, badgeText) {
   return (
     '<div class="pet-card">' +
     '<div class="pet-card-picture">' +
-    '<a href="pet-profile.html?pet=' + pet.id + '">' + createPetPictureHtml(pet) + "</a>" +
+    '<a href="pet-profile.html?pet=' + pet.id + '" aria-label="See ' + safeText(pet.name) + '’s profile">' + createPetPictureHtml(pet) + "</a>" +
     '<span class="' + badgeClass + '">' + safeText(badge) + "</span>" +
-    '<button class="heart-button' + (isPetSaved(pet.id) ? " saved" : "") + '" data-pet-id="' + pet.id + '" title="Save">' + getIcon("heart") + "</button>" +
+    '<button class="heart-button' + (isPetSaved(pet.id) ? " saved" : "") + '" data-pet-id="' + pet.id + '" title="Save" aria-label="Save ' + safeText(pet.name) + '">' + getIcon("heart") + "</button>" +
     "</div>" +
     '<a class="cover-link" href="pet-profile.html?pet=' + pet.id + '"><div class="pet-card-body">' +
     "<h3>" + safeText(pet.name) + "</h3>" +
