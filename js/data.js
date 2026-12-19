@@ -216,15 +216,15 @@ function createStartingData() {
           { picture: "images/maya-and-teddy.jpg", caption: "Nap time on his blue blanket", time: "8:05 PM · Marcus T." }
         ]
       },
-      { id: "BR-2051", petId: "", petName: "Biscuit", ownerUserId: "", ownerName: "R. Karim", shelterId: "austin-paws", dropOff: "2026-11-06", dropOffTime: "9:00 AM", pickUp: "2026-11-15", pickUpTime: "5:00 PM", feeding: "1 cup kibble (owner supply)", medication: "Ear drops, 4 drops evening", careNeeds: ["Daily medication"], notes: "", emergencyContact: "R. Karim", emergencyPhone: "(512) 555-0160", vetConsent: true, dailyPhoto: true, status: "Currently Boarding", submittedDate: "2026-10-30", careLog: [],
+      { id: "BR-2051", petId: "", petName: "Biscuit", ownerUserId: "", ownerName: "R. Karim", shelterId: "austin-paws", dropOff: "2026-12-14", dropOffTime: "9:00 AM", pickUp: "2026-12-23", pickUpTime: "5:00 PM", feeding: "1 cup kibble (owner supply)", medication: "Ear drops, 4 drops evening", careNeeds: ["Daily medication"], notes: "", emergencyContact: "R. Karim", emergencyPhone: "(512) 555-0160", vetConsent: true, dailyPhoto: true, status: "Currently Boarding", submittedDate: "2026-10-30", careLog: [],
         healthUpdates: [
-          { date: "2026-11-11", time: "10:20", type: "Daily check-in", mood: "Happy", appetite: "Good", weight: "", temperature: "", note: "Biscuit ate all of his breakfast and enjoyed a long yard session. Energy is great and his coat looks shiny.", by: "Sara M." },
-          { date: "2026-11-10", time: "16:45", type: "Medication given", mood: "Calm", appetite: "Good", weight: "", temperature: "", note: "Evening ear drops given without fuss. Redness is clearly reduced compared with the start of his stay.", by: "Imran K." },
-          { date: "2026-11-09", time: "09:10", type: "Health concern", mood: "Anxious", appetite: "Reduced", weight: "", temperature: "", note: "Skipped half of breakfast and was a little quiet. Vet checked him and found nothing worrying. We will keep watching.", by: "Sara M." }
+          { date: "2026-12-18", time: "10:20", type: "Daily check-in", mood: "Happy", appetite: "Good", weight: "", temperature: "", note: "Biscuit ate all of his breakfast and enjoyed a long yard session. Energy is great and his coat looks shiny.", by: "Sara M." },
+          { date: "2026-12-17", time: "16:45", type: "Medication given", mood: "Calm", appetite: "Good", weight: "", temperature: "", note: "Evening ear drops given without fuss. Redness is clearly reduced compared with the start of his stay.", by: "Imran K." },
+          { date: "2026-12-16", time: "09:10", type: "Health concern", mood: "Anxious", appetite: "Reduced", weight: "", temperature: "", note: "Skipped half of breakfast and was a little quiet. Vet checked him and found nothing worrying. We will keep watching.", by: "Sara M." }
         ], photos: [] },
-      { id: "BR-2050", petId: "", petName: "Mochi", ownerUserId: "", ownerName: "N. Chowdhury", shelterId: "austin-paws", dropOff: "2026-11-10", dropOffTime: "9:00 AM", pickUp: "2026-11-20", pickUpTime: "5:00 PM", feeding: "Wet food twice a day", medication: "", careNeeds: [], notes: "Quiet room preferred", emergencyContact: "N. Chowdhury", emergencyPhone: "(512) 555-0161", vetConsent: true, dailyPhoto: false, status: "Currently Boarding", submittedDate: "2026-11-01", careLog: [], healthUpdates: [], photos: [] },
-      { id: "BR-2049", petId: "", petName: "Rex", ownerUserId: "", ownerName: "T. Ahmed", shelterId: "austin-paws", dropOff: "2026-11-12", dropOffTime: "9:00 AM", pickUp: "2026-11-24", pickUpTime: "5:00 PM", feeding: "2 cups kibble", medication: "", careNeeds: ["Needs 2 walks a day"], notes: "Two walks daily", emergencyContact: "T. Ahmed", emergencyPhone: "(512) 555-0162", vetConsent: true, dailyPhoto: true, status: "Currently Boarding", submittedDate: "2026-11-02", careLog: [], healthUpdates: [], photos: [] },
-      { id: "BR-2048", petId: "", petName: "Coco", ownerUserId: "", ownerName: "F. Islam", shelterId: "austin-paws", dropOff: "2026-11-14", dropOffTime: "9:00 AM", pickUp: "2026-11-28", pickUpTime: "5:00 PM", feeding: "Grain-free food only", medication: "", careNeeds: ["Special diet"], notes: "Grain-free food only", emergencyContact: "F. Islam", emergencyPhone: "(512) 555-0163", vetConsent: true, dailyPhoto: true, status: "Currently Boarding", submittedDate: "2026-11-03", careLog: [], healthUpdates: [], photos: [] },
+      { id: "BR-2050", petId: "", petName: "Mochi", ownerUserId: "", ownerName: "N. Chowdhury", shelterId: "austin-paws", dropOff: "2026-12-15", dropOffTime: "9:00 AM", pickUp: "2026-12-26", pickUpTime: "5:00 PM", feeding: "Wet food twice a day", medication: "", careNeeds: [], notes: "Quiet room preferred", emergencyContact: "N. Chowdhury", emergencyPhone: "(512) 555-0161", vetConsent: true, dailyPhoto: false, status: "Currently Boarding", submittedDate: "2026-11-01", careLog: [], healthUpdates: [], photos: [] },
+      { id: "BR-2049", petId: "", petName: "Rex", ownerUserId: "", ownerName: "T. Ahmed", shelterId: "austin-paws", dropOff: "2026-12-16", dropOffTime: "9:00 AM", pickUp: "2026-12-28", pickUpTime: "5:00 PM", feeding: "2 cups kibble", medication: "", careNeeds: ["Needs 2 walks a day"], notes: "Two walks daily", emergencyContact: "T. Ahmed", emergencyPhone: "(512) 555-0162", vetConsent: true, dailyPhoto: true, status: "Currently Boarding", submittedDate: "2026-11-02", careLog: [], healthUpdates: [], photos: [] },
+      { id: "BR-2048", petId: "", petName: "Coco", ownerUserId: "", ownerName: "F. Islam", shelterId: "austin-paws", dropOff: "2026-12-17", dropOffTime: "9:00 AM", pickUp: "2026-12-30", pickUpTime: "5:00 PM", feeding: "Grain-free food only", medication: "", careNeeds: ["Special diet"], notes: "Grain-free food only", emergencyContact: "F. Islam", emergencyPhone: "(512) 555-0163", vetConsent: true, dailyPhoto: true, status: "Currently Boarding", submittedDate: "2026-11-03", careLog: [], healthUpdates: [], photos: [] },
       { id: "BR-2047", petId: "", petName: "Archie", ownerUserId: "", ownerName: "Liam Carter", shelterId: "oakridge", dropOff: "2026-06-10", dropOffTime: "9:00 AM", pickUp: "2026-06-16", pickUpTime: "5:00 PM", feeding: "2 cups kibble, 7 AM & 5 PM", medication: "Joint supplement with breakfast", careNeeds: [], notes: "Needs a quiet sleeping area. Loves a short walk after dinner.", emergencyContact: "Liam Carter", emergencyPhone: "206-555-0176", vetConsent: true, dailyPhoto: true, status: "Completed", submittedDate: "2026-06-01", careLog: [], healthUpdates: [{ date: "2026-06-12", time: "9:00", type: "Daily check-in", mood: "Happy", appetite: "Good", weight: "", temperature: "", note: "Bright, active and ate a full breakfast. Enjoyed the garden.", by: "Nina P." }], photos: [] },
       { id: "BR-2046", petId: "", petName: "Luna", ownerUserId: "user-sophia", ownerName: "Sophia Bennett", shelterId: "happy-paws", dropOff: "2026-12-28", dropOffTime: "9:00 AM", pickUp: "2027-01-03", pickUpTime: "5:00 PM", feeding: "Wet food twice a day", medication: "", careNeeds: [], notes: "Quiet room preferred", emergencyContact: "Sophia Bennett", emergencyPhone: "(206) 555-0190", vetConsent: true, dailyPhoto: true, status: "Pending", submittedDate: "2026-12-15", careLog: [], healthUpdates: [], photos: [] },
       { id: "BR-2041", petId: "", petName: "Pepper", ownerUserId: "", ownerName: "Ethan Lee", shelterId: "second-chance", dropOff: "2026-12-22", dropOffTime: "9:00 AM", pickUp: "2026-12-28", pickUpTime: "5:00 PM", feeding: "1.5 cups kibble", medication: "", careNeeds: [], notes: "First boarding stay", emergencyContact: "Ethan Lee", emergencyPhone: "(512) 555-0191", vetConsent: true, dailyPhoto: true, status: "Pending", submittedDate: "2026-12-14", careLog: [], healthUpdates: [], photos: [] }
@@ -263,11 +263,11 @@ function createStartingData() {
     ],
 
     boardingVaccinations: [
-      { petName: "Mochi", owner: "N. Chowdhury", proof: "Certificate on file", vaccine: "Bordetella", given: "2026-05-20", validUntil: "2026-11-20" },
+      { petName: "Mochi", owner: "N. Chowdhury", proof: "Certificate on file", vaccine: "Bordetella", given: "2026-11-20", validUntil: "2027-05-20" },
       { petName: "Mochi", owner: "N. Chowdhury", proof: "Certificate on file", vaccine: "Rabies", given: "2026-02-02", validUntil: "2027-02-02" },
-      { petName: "Rex", owner: "T. Ahmed", proof: "Certificate on file", vaccine: "Rabies", given: "2025-11-29", validUntil: "2026-11-29" },
+      { petName: "Rex", owner: "T. Ahmed", proof: "Certificate on file", vaccine: "Rabies", given: "2025-12-29", validUntil: "2026-12-29" },
       { petName: "Coco", owner: "F. Islam", proof: "Vet letter on file", vaccine: "DHPP", given: "2026-01-12", validUntil: "2027-01-12" },
-      { petName: "Biscuit", owner: "R. Karim", proof: "Certificate on file", vaccine: "Rabies", given: "2025-11-14", validUntil: "2026-11-14" }
+      { petName: "Biscuit", owner: "R. Karim", proof: "Certificate on file", vaccine: "Rabies", given: "2026-11-14", validUntil: "2027-11-14" }
     ],
 
     notifications: [
@@ -306,15 +306,38 @@ function createStartingData() {
 
 /* ---------- Load and save ---------- */
 
-// Read the whole database from the browser. If it is empty, create it.
+// Change this number whenever the starting data changes.
+// Browsers holding an older copy will then start again with the new data.
+const databaseVersion = 2;
+
+// Read the whole database from the browser. If it is empty (or too old), create it.
 function loadDatabase() {
   const savedText = localStorage.getItem(databaseStorageName);
-  if (savedText === null) {
-    const startingData = createStartingData();
-    saveDatabase(startingData);
-    return startingData;
+  let database = savedText === null ? null : JSON.parse(savedText);
+  if (database === null || database.version !== databaseVersion) {
+    database = createStartingData();
+    database.version = databaseVersion;
   }
-  return JSON.parse(savedText);
+  updateBoardingStatusesByDate(database);
+  saveDatabase(database);
+  return database;
+}
+
+// Boarding stays move along by themselves as the days pass:
+// an approved stay becomes "Currently Boarding" on the drop-off day,
+// and becomes "Completed" after the pick-up day.
+function updateBoardingStatusesByDate(database) {
+  const today = new Date();
+  const todayText = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+  database.boardings.forEach(function (boarding) {
+    const isActiveStatus = boarding.status === "Approved" || boarding.status === "Currently Boarding";
+    if (!isActiveStatus) { return; }
+    if (boarding.pickUp < todayText) {
+      boarding.status = "Completed";
+    } else if (boarding.dropOff <= todayText) {
+      boarding.status = "Currently Boarding";
+    }
+  });
 }
 
 // Save the whole database back into the browser.
