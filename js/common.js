@@ -45,6 +45,7 @@ const iconDrawings = {
   chevronLeft: '<path d="m15 6-6 6 6 6"/>',
   chevronRight: '<path d="m9 6 6 6-6 6"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
   trash: '<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/>',
   download: '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
@@ -357,10 +358,32 @@ function showPublicHeader(activePage, useHomeMenu) {
       '<button class="avatar avatar-dark" id="avatar-button" title="Sign out">' + getInitials(getFullName(user)) + "</button>";
   }
 
+  // Extra links that only show inside the phone menu (the header buttons are hidden on phones).
+  let phoneOnlyLinks;
+  if (user === null) {
+    phoneOnlyLinks = '<a href="sign-in.html">Sign in</a><a href="match-quiz.html">Find my match</a>';
+  } else if (user.role === "adopter") {
+    phoneOnlyLinks = '<a href="my-pawberry.html">My Pawberry</a>';
+  } else {
+    phoneOnlyLinks = '<a href="' + getHomePageForRole(user.role) + '">Go to dashboard</a>';
+  }
+
   document.getElementById("site-header").innerHTML =
     '<header class="site-header"><div class="page-width">' + logoHtml +
-    '<nav class="main-menu">' + menuHtml + "</nav>" +
-    '<div class="header-actions">' + actionsHtml + "</div></div></header>";
+    '<nav class="main-menu" id="main-menu">' + menuHtml + '<span class="phone-only">' + phoneOnlyLinks + "</span></nav>" +
+    '<div class="header-actions">' + actionsHtml +
+    '<button class="icon-button menu-button" id="menu-button" aria-label="Open menu" aria-expanded="false">' + getIcon("menu") + "</button>" +
+    "</div></div></header>";
+
+  // The menu button opens and closes the menu on small screens.
+  const menuButton = document.getElementById("menu-button");
+  menuButton.addEventListener("click", function () {
+    const menu = document.getElementById("main-menu");
+    const isOpen = menu.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    menuButton.innerHTML = getIcon(isOpen ? "close" : "menu");
+  });
 
   const avatarButton = document.getElementById("avatar-button");
   if (avatarButton) {
@@ -394,6 +417,16 @@ function showPolicy(policyName) {
 
 /* ---------- 5. Staff and admin layout ---------- */
 
+// On small screens the sidebar is a strip that scrolls sideways.
+// This scrolls it so the link for the current page can be seen.
+function showActiveSidebarLink() {
+  const sidebar = document.getElementById("sidebar");
+  const activeLink = sidebar.querySelector("a.active");
+  if (activeLink && sidebar.scrollWidth > sidebar.clientWidth) {
+    sidebar.scrollLeft = activeLink.offsetLeft - 16;
+  }
+}
+
 function showStaffLayout(activePage) {
   const user = requireSignedInUser("staff");
   if (user === null) { return null; }
@@ -416,6 +449,7 @@ function showStaffLayout(activePage) {
   document.getElementById("avatar-button").addEventListener("click", function () {
     askToConfirm("Sign out?", "You are signed in as " + getFullName(user) + ".", "Sign out", signOutUser);
   });
+  showActiveSidebarLink();
   return user;
 }
 
@@ -442,7 +476,7 @@ function showAdminLayout(activePage) {
     '<div class="row"><a class="icon-button" href="admin-notifications.html">' + getIcon("bell") + (unreadCount > 0 ? '<span class="notification-dot"></span>' : "") + "</a>" +
     '<span class="badge badge-blue">Admin</span>' +
     '<span class="avatar avatar-dark">' + getInitials(fullName) + "</span>" +
-    '<div><div class="bold-text">' + safeText(fullName) + '</div><div class="small-text light-text">Platform admin</div></div></div></div>';
+    '<div class="hide-on-phone"><div class="bold-text">' + safeText(fullName) + '</div><div class="small-text light-text">Platform admin</div></div></div></div>';
   const sidebar = document.getElementById("sidebar");
   sidebar.className = "sidebar admin-sidebar";
   sidebar.innerHTML =
@@ -456,6 +490,7 @@ function showAdminLayout(activePage) {
     event.preventDefault();
     signOutUser();
   });
+  showActiveSidebarLink();
   return user;
 }
 
