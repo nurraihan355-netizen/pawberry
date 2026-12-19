@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet profiles · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="dashboard-header"></div>
+  <div class="dashboard-body">
+    <nav id="sidebar"></nav>
+    <main class="dashboard-main">
+      <div class="breadcrumb">Shelter / Pets</div>
+      <div class="dashboard-title">
+        <div><h1 style="font-size: 40px;">Little paws. Big personalities.</h1><p class="light-text">Their quirks, care and favorite things — all in one happy place.</p></div>
+        <a class="button" href="staff-add-pet.html">Add a pet +</a>
+      </div>
+      <div class="row-between" style="margin-bottom: 18px;">
+        <div class="row"><h3 style="margin: 0;">Shelter pets</h3><span class="badge badge-blue" id="pet-count"></span></div>
+        <div class="row">
+          <input type="text" id="search-box" placeholder="Search by name or breed" style="width: 240px;">
+          <select id="status-filter" style="width: 180px;"><option value="All">All pets</option><option>Ready to adopt</option><option>New arrival</option><option>Adopted</option></select>
+        </div>
+      </div>
+      <div class="grid-three" id="pet-list"></div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/staff-pets.js"></script>
+</body>
+</html>

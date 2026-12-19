@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage staff · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="dashboard-header"></div>
+  <div class="dashboard-body">
+    <nav id="sidebar"></nav>
+    <main class="dashboard-main">
+      <div class="dashboard-title">
+        <div><h1>Manage Staff</h1><p class="light-text">Manage shelter staff accounts and assignments.</p></div>
+        <span id="date-pill"></span>
+      </div>
+      <div class="card row-between wrap" style="margin-bottom: 20px; padding: 18px 22px;">
+        <div><h3 style="margin: 0;" id="staff-count">0 staff members</h3><div class="small-text light-text" id="inactive-count"></div></div>
+        <button class="button" id="add-staff-button">Add staff</button>
+      </div>
+      <div class="row wrap" style="margin-bottom: 14px;">
+        <input type="text" id="search-box" placeholder="Search name or email" style="width: 260px;">
+        <select id="shelter-filter" style="width: 240px;"></select>
+        <select id="status-filter" style="width: 150px;"><option>All statuses</option><option>Active</option><option>Inactive</option></select>
+      </div>
+      <div class="table-card">
+        <table><thead><tr><th>Name</th><th>Email</th><th>Assigned shelter</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody id="staff-rows"></tbody></table>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin-staff.js"></script>
+</body>
+</html>

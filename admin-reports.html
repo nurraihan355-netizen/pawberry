@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate reports · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="dashboard-header"></div>
+  <div class="dashboard-body">
+    <nav id="sidebar"></nav>
+    <main class="dashboard-main">
+      <div class="dashboard-title">
+        <div><h1>Generate Reports</h1><p class="light-text">Build, preview, and export operational reports.</p></div>
+        <span id="date-pill"></span>
+      </div>
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="eyebrow">Report builder</div>
+        <h3>Choose report criteria</h3>
+        <form id="report-form" class="grid-three" style="margin-top: 14px;">
+          <div class="field"><label for="start-date">Start date</label><input type="date" id="start-date"></div>
+          <div class="field"><label for="end-date">End date</label><input type="date" id="end-date"></div>
+          <div class="field"><label for="shelter-choice">Shelter</label><select id="shelter-choice"></select></div>
+          <div class="field"><label for="species-choice">Species</label><select id="species-choice"><option>All species</option><option>Dog</option><option>Cat</option><option>Rabbit</option><option>Small pet</option></select></div>
+          <div class="field"><label for="report-type">Report type</label><select id="report-type"><option>Adoption Summary</option><option>Boarding Summary</option><option>Pet Inventory</option></select></div>
+          <div class="field"><label for="status-choice">Application status</label><select id="status-choice"><option>All statuses</option><option>Pending</option><option>Under review</option><option>Approved</option><option>Rejected</option><option>Adopted</option></select></div>
+          <div style="grid-column: 1 / -1;"><button class="button" type="submit">Generate report</button></div>
+        </form>
+      </div>
+      <div id="report-ready"></div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin-reports.js"></script>
+</body>
+</html>

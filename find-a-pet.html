@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find a pet · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="browse-hero">
+    <div class="page-width">
+      <div class="breadcrumb">Find a pet</div>
+      <h1>Every one of them is hoping it’s you.</h1>
+      <p class="light-text" id="hero-count-text">Adoptable pets near Austin, TX — profiles are updated by shelter staff every day.</p>
+      <form class="browse-search" id="search-form">
+        <div>
+          <label for="search-kind">I’m looking for</label>
+          <select id="search-kind">
+            <option value="Dogs & cats">Dogs &amp; cats</option>
+            <option value="Dog">Dogs</option>
+            <option value="Cat">Cats</option>
+            <option value="Rabbit">Rabbits</option>
+            <option value="Any">Any pet</option>
+          </select>
+        </div>
+        <div>
+          <label for="search-place">Near</label>
+          <input type="text" id="search-place" placeholder="Austin, TX 78701">
+        </div>
+        <div>
+          <label for="search-age">Age</label>
+          <select id="search-age">
+            <option value="Any age">Any age</option>
+            <option value="Young or adult">Young or adult</option>
+            <option value="Baby">Baby</option>
+            <option value="Young">Young</option>
+            <option value="Adult">Adult</option>
+            <option value="Senior">Senior</option>
+          </select>
+        </div>
+        <button class="button" type="submit">Search pets <span id="search-icon"></span></button>
+      </form>
+    </div>
+  </section>
+
+  <div class="page-width browse-layout">
+    <!-- Filters on the left -->
+    <aside class="filter-box">
+      <div class="row-between">
+        <h4 style="margin: 0;">Filters</h4>
+        <button class="text-button small-text" id="clear-filters-button">Clear all</button>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">Species</div>
+        <label class="checkbox-row"><input type="checkbox" name="species" value="Dog"> Dogs</label>
+        <label class="checkbox-row"><input type="checkbox" name="species" value="Cat"> Cats</label>
+        <label class="checkbox-row"><input type="checkbox" name="species" value="Rabbit"> Rabbits</label>
+        <label class="checkbox-row"><input type="checkbox" name="species" value="Small pet"> Small pets</label>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">Size</div>
+        <div class="chip-list" id="size-chips">
+          <button class="chip">Small</button><button class="chip">Medium</button><button class="chip">Large</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">Age</div>
+        <div class="chip-list" id="age-chips">
+          <button class="chip">Baby</button><button class="chip">Young</button><button class="chip">Adult</button><button class="chip">Senior</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">Personality</div>
+        <div class="chip-list" id="personality-chips">
+          <button class="chip">Affectionate</button><button class="chip">Playful</button><button class="chip">Calm</button>
+          <button class="chip">Independent</button><button class="chip">Curious</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">Good with</div>
+        <label class="checkbox-row"><input type="checkbox" name="good-with" value="Children"> Children</label>
+        <label class="checkbox-row"><input type="checkbox" name="good-with" value="Other dogs"> Other dogs</label>
+        <label class="checkbox-row"><input type="checkbox" name="good-with" value="Cats"> Cats</label>
+      </div>
+
+      <div class="row-between filter-group">
+        <span class="bold-text small-text">Ready to adopt only</span>
+        <label class="switch"><input type="checkbox" id="ready-only"><span></span></label>
+      </div>
+    </aside>
+
+    <!-- Results on the right -->
+    <main>
+      <div class="row-between" style="margin-bottom: 16px;">
+        <div>
+          <h3 style="margin: 0;" id="result-count">Pets near you</h3>
+          <div class="small-text light-text">Showing pets that match your filters</div>
+        </div>
+        <div class="row small-text">
+          <span class="light-text">Sort by:</span>
+          <select id="sort-choice" style="width: auto; padding: 8px 12px; border-radius: 999px;">
+            <option value="best">Best match</option>
+            <option value="nearest">Nearest first</option>
+            <option value="youngest">Youngest first</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="browse-grid" id="pet-results"></div>
+      <div style="text-align: center; margin-top: 24px;">
+        <button class="button button-white" id="load-more-button">Load more pets</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/find-a-pet.js"></script>
+</body>
+</html>

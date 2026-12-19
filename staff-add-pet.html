@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add a new pet · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="dashboard-header"></div>
+  <div class="dashboard-body">
+    <nav id="sidebar"></nav>
+    <main class="dashboard-main">
+      <a class="small-text" href="staff-pets.html">← Back to pet profiles</a>
+      <div class="dashboard-title" style="margin-top: 12px;"><div><h1 id="page-title">Add a new pet</h1><p class="light-text" id="page-subtitle">Create a profile so adopters can meet them. You can edit it anytime.</p></div></div>
+      <form id="pet-form" class="two-columns" style="grid-template-columns: 1fr 340px;">
+        <div class="stack">
+          <div class="card">
+            <div class="card-title"><span class="number-circle pink">01</span><h3>The basics</h3></div>
+            <div class="grid-two">
+              <div class="field"><label for="pet-name">Name</label><input type="text" id="pet-name" required></div>
+              <div class="field"><label for="species">Species</label><select id="species"><option>Dog</option><option>Cat</option><option>Rabbit</option><option>Small pet</option></select></div>
+              <div class="field"><label for="breed">Breed</label><input type="text" id="breed" required></div>
+              <div class="field"><label for="age-text">Age</label><input type="text" id="age-text" placeholder="2 years" required></div>
+              <div class="field"><label for="age-group">Age group</label><select id="age-group"><option>Baby</option><option>Young</option><option>Adult</option><option>Senior</option></select></div>
+              <div class="field"><span class="field-label">Sex</span><div class="grid-two" id="sex-options" style="gap: 8px;"><button type="button" class="option-button selected" data-value="Boy"><span class="option-dot"></span>Boy</button><button type="button" class="option-button" data-value="Girl"><span class="option-dot"></span>Girl</button></div></div>
+              <div class="field"><label for="size">Size</label><select id="size"><option>Small</option><option selected>Medium</option><option>Large</option></select></div>
+              <div class="field"><label for="weight">Weight</label><input type="text" id="weight" placeholder="12 kg"></div>
+              <div class="field"><label for="fee">Adoption fee ($)</label><input type="number" id="fee" value="150" min="0"></div>
+              <div class="field"><label for="status">Status</label><select id="status"><option>Ready to adopt</option><option>New arrival</option></select></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="number-circle">02</span><h3>Personality</h3></div>
+            <div class="field"><label for="tagline">One-line description</label><input type="text" id="tagline" placeholder="Professional cuddle buddy" required></div>
+            <div class="field"><label for="about">About this pet</label><textarea id="about" required></textarea></div>
+            <span class="field-label">Temperament</span>
+            <div class="chip-list" id="temperament-options" style="margin-bottom: 16px;"><button type="button" class="chip">Affectionate</button><button type="button" class="chip">Playful</button><button type="button" class="chip">Calm</button><button type="button" class="chip">Independent</button><button type="button" class="chip">Curious</button></div>
+            <span class="field-label">Good with</span>
+            <div class="chip-list" id="good-with-options" style="margin-bottom: 16px;"><button type="button" class="chip">Children</button><button type="button" class="chip">Other dogs</button><button type="button" class="chip">Cats</button></div>
+            <div class="grid-two">
+              <div class="field"><label>Energy (1–10)</label><input type="number" id="energy" min="1" max="10" value="5"></div>
+              <div class="field"><label>Affection (1–10)</label><input type="number" id="affection" min="1" max="10" value="5"></div>
+              <div class="field"><label>Independence (1–10)</label><input type="number" id="independence" min="1" max="10" value="5"></div>
+              <div class="field"><label>Trainability (1–10)</label><input type="number" id="trainability" min="1" max="10" value="5"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="number-circle pink">03</span><h3>Health &amp; care</h3></div>
+            <label class="checkbox-row"><input type="checkbox" id="neutered"> Spayed / neutered</label>
+            <label class="checkbox-row"><input type="checkbox" id="microchipped"> Microchipped</label>
+            <label class="checkbox-row"><input type="checkbox" id="vet-checked" checked> Vet checked</label>
+            <div class="grid-two" style="margin-top: 10px;">
+              <div class="field"><label for="kennel">Kennel</label><input type="text" id="kennel" placeholder="D-04"></div>
+              <div class="field"><label for="allergies">Allergies and dislikes</label><input type="text" id="allergies" placeholder="None known"></div>
+            </div>
+            <div class="field"><label for="staff-notes">Staff notes (only staff can see these)</label><textarea id="staff-notes"></textarea></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="number-circle">04</span><h3>Photos</h3></div>
+            <label class="photo-drop" for="photo-input">
+              <strong>Drop a photo here or click to choose</strong>
+              <div class="small-text light-text">JPG or PNG. The first photo becomes the cover photo.</div>
+            </label>
+            <input type="file" id="photo-input" accept="image/*" class="hidden">
+            <div class="photo-preview-row" id="photo-preview"></div>
+          </div>
+          <div class="row" style="justify-content: flex-end;">
+            <a class="button button-white" href="staff-pets.html">Cancel</a>
+            <button type="submit" class="button" id="save-button">Publish profile</button>
+          </div>
+        </div>
+        <aside class="stack">
+          <div class="card card-blue">
+            <h4>Tips for a great profile</h4>
+            <p class="small-text light-text">Bright, close-up photos get 3× more views. Describe what makes this pet special — their favourite toy, how they greet people, what kind of home they’d love.</p>
+          </div>
+          <div class="card card-pink">
+            <h4>What happens next</h4>
+            <p class="small-text light-text">Once published, the pet appears on Find a pet and in adopters’ match results straight away.</p>
+          </div>
+        </aside>
+      </form>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/staff-add-pet.js"></script>
+</body>
+</html>

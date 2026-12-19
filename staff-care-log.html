@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily care log · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="dashboard-header"></div>
+  <div class="dashboard-body">
+    <nav id="sidebar"></nav>
+    <main class="dashboard-main">
+      <div class="dashboard-title">
+        <div><p class="small-text light-text" id="date-line"></p><h1>Daily care log</h1></div>
+        <div class="row">
+          <select id="pet-filter" style="width: 180px;"></select>
+          <button class="button button-white" id="new-day-button">Start a new day</button>
+        </div>
+      </div>
+      <div class="two-columns" style="grid-template-columns: 1fr 340px;">
+        <div class="stack" id="task-groups"></div>
+        <aside class="stack">
+          <div class="card">
+            <h3>Add a quick entry</h3>
+            <form id="quick-entry-form">
+              <div class="field"><label for="entry-pet">Pet</label><select id="entry-pet"></select></div>
+              <div class="field"><label for="entry-type">Type</label><select id="entry-type"><option>Feeding</option><option>Medication</option><option>Exercise</option></select></div>
+              <div class="field"><label for="entry-time">Time</label><input type="time" id="entry-time"></div>
+              <div class="field"><label for="entry-notes">Notes</label><textarea id="entry-notes" required placeholder="What did you do?"></textarea></div>
+              <label class="checkbox-row"><input type="checkbox" id="entry-done" checked> Already done</label>
+              <button class="button button-full" type="submit">Log entry</button>
+            </form>
+          </div>
+          <div class="card card-pink" id="attention-card"></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/staff-care-log.js"></script>
+</body>
+</html>

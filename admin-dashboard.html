@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin overview · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="dashboard-header"></div>
+  <div class="dashboard-body">
+    <nav id="sidebar"></nav>
+    <main class="dashboard-main">
+      <div class="dashboard-title">
+        <div><h1 id="greeting">Good morning</h1><p class="light-text">Here’s what’s happening across pawberry today.</p></div>
+        <span id="date-pill"></span>
+      </div>
+      <div class="grid-three" id="stat-cards" style="margin-bottom: 20px; gap: 14px;"></div>
+      <div class="two-columns" style="grid-template-columns: 1fr 360px; margin-bottom: 20px;">
+        <div class="card"><div class="eyebrow">Adoption activity</div><h3>Monthly adoptions</h3><div id="monthly-chart"></div></div>
+        <div class="card"><div class="eyebrow">All registered pets</div><h3>Species distribution</h3><div id="species-chart"></div></div>
+      </div>
+      <div class="grid-two" style="margin-bottom: 20px;">
+        <div class="card"><div class="eyebrow">Applications</div><h3>Adoption status</h3><div id="status-bars"></div></div>
+        <div class="card"><div class="eyebrow">This month</div><h3>Top shelter performance</h3><div id="top-shelters"></div></div>
+      </div>
+      <div class="grid-two" style="grid-template-columns: 360px 1fr;">
+        <div class="card"><div class="row-between"><div><div class="eyebrow">Live updates</div><h3>Recent activities</h3></div><a class="small-text bold-text" href="admin-notifications.html">View all</a></div><div id="activity-list"></div></div>
+        <div class="card"><div class="row-between"><div><div class="eyebrow">Latest stays</div><h3>Recent boarding requests</h3></div><a class="small-text bold-text" href="admin-boarding.html">View boarding</a></div>
+          <div style="overflow-x: auto;"><table><thead><tr><th>Request ID</th><th>Pet</th><th>Owner</th><th>Shelter</th><th>Check-in / out</th><th>Status</th></tr></thead><tbody id="boarding-rows"></tbody></table></div></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

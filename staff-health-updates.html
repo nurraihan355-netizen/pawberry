@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boarding health updates · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="dashboard-header"></div>
+  <div class="dashboard-body">
+    <nav id="sidebar"></nav>
+    <main class="dashboard-main">
+      <div class="dashboard-title"><div><h1>Boarding health updates</h1><p class="light-text">Keep owners smiling while they’re away.</p></div></div>
+      <div class="two-columns" style="grid-template-columns: 300px 1fr;">
+        <aside class="card" style="padding: 16px;">
+          <h4>Pets currently boarding</h4>
+          <div id="boarding-list"></div>
+          <h4 style="margin-top: 20px;">Arriving soon</h4>
+          <div id="arriving-list"></div>
+        </aside>
+        <div class="stack" id="update-area"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/staff-health-updates.js"></script>
+</body>
+</html>

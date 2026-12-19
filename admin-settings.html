@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System settings · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="dashboard-header"></div>
+  <div class="dashboard-body">
+    <nav id="sidebar"></nav>
+    <main class="dashboard-main">
+      <div class="dashboard-title">
+        <div><h1>System Settings</h1><p class="light-text">Manage your platform, profile, and security preferences.</p></div>
+        <span id="date-pill"></span>
+      </div>
+      <div class="tab-row" id="settings-tabs">
+        <button class="chip selected" data-value="platform">Platform Info</button>
+        <button class="chip" data-value="profile">Admin Profile</button>
+        <button class="chip" data-value="notifications">Notifications</button>
+        <button class="chip" data-value="security">Security</button>
+        <button class="chip" data-value="demo">Demo data</button>
+      </div>
+
+      <form class="card settings-panel" id="platform-panel" style="max-width: 760px;">
+        <h3>Platform information</h3><p class="small-text light-text">Update the public identity and support details for pawberry.</p>
+        <div class="grid-two" style="margin-top: 14px;">
+          <div class="field"><label for="platform-name">Platform name</label><input type="text" id="platform-name" required></div>
+          <div class="field"><label for="support-email">Support email</label><input type="email" id="support-email" required></div>
+        </div>
+        <div class="field"><label for="platform-description">Platform description</label><textarea id="platform-description"></textarea></div>
+        <div class="grid-two">
+          <div class="field"><label for="timezone">Default timezone</label><select id="timezone"><option>Pacific Time (PT)</option><option>Mountain Time (MT)</option><option>Central Time (CT)</option><option>Eastern Time (ET)</option></select></div>
+          <div class="field"><label for="boarding-price">Boarding price per night ($)</label><input type="number" id="boarding-price" min="1"></div>
+        </div>
+        <button class="button" type="submit">Save changes</button>
+      </form>
+
+      <form class="card settings-panel hidden" id="profile-panel" style="max-width: 760px;">
+        <h3>Admin profile</h3><p class="small-text light-text">Keep your personal information up to date.</p>
+        <div class="row" style="margin: 14px 0;"><span class="avatar avatar-dark" style="width: 60px; height: 60px; font-size: 18px;" id="profile-initials"></span></div>
+        <div class="grid-two">
+          <div class="field"><label for="first-name">First name</label><input type="text" id="first-name" required></div>
+          <div class="field"><label for="last-name">Last name</label><input type="text" id="last-name" required></div>
+          <div class="field"><label for="profile-email">Email</label><input type="email" id="profile-email" required></div>
+          <div class="field"><label for="profile-role">Role</label><input type="text" id="profile-role" readonly></div>
+        </div>
+        <button class="button" type="submit">Save changes</button>
+      </form>
+
+      <form class="card settings-panel hidden" id="notifications-panel" style="max-width: 760px;">
+        <h3>Notification preferences</h3><p class="small-text light-text">Choose which updates you want to receive.</p>
+        <div id="notification-choices" style="margin: 10px 0 16px;"></div>
+        <button class="button" type="submit">Save changes</button>
+      </form>
+
+      <form class="card settings-panel hidden" id="security-panel" style="max-width: 760px;">
+        <h3>Password &amp; security</h3><p class="small-text light-text">Use a strong password to protect your account.</p>
+        <div class="field" style="margin-top: 14px;"><label for="current-password">Current password</label><input type="password" id="current-password" placeholder="Enter current password" required></div>
+        <div class="grid-two">
+          <div class="field"><label for="new-password">New password</label><input type="password" id="new-password" placeholder="At least 8 characters" required></div>
+          <div class="field"><label for="confirm-password">Confirm new password</label><input type="password" id="confirm-password" placeholder="Repeat new password" required></div>
+        </div>
+        <div class="message-bar message-green small-text">Two-factor authentication is enabled. Your account is protected with an authenticator app.</div>
+        <div class="field-error hidden" id="password-error"></div>
+        <button class="button" type="submit">Save changes</button>
+      </form>
+
+      <div class="card settings-panel hidden" id="demo-panel" style="max-width: 760px;">
+        <h3>Demo data</h3>
+        <p class="small-text light-text">This website saves everything in your browser. Resetting brings back the original pets, people, applications and bookings, and signs everyone out.</p>
+        <button class="button button-red" id="reset-button">Reset all demo data</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin-settings.js"></script>
+</body>
+</html>

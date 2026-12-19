@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff dashboard · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="dashboard-header"></div>
+  <div class="dashboard-body">
+    <nav id="sidebar"></nav>
+    <main class="dashboard-main">
+      <div class="dashboard-title"><h1 id="greeting">Good morning</h1></div>
+      <div class="grid-three" style="margin-bottom: 28px;">
+        <a class="stat-card background-yellow" href="staff-applications.html" style="color: inherit; text-decoration: none;"><div class="stat-number" id="to-review-count">0</div><div class="stat-label">Applications to review</div></a>
+        <a class="stat-card background-green" href="staff-health-updates.html" style="color: inherit; text-decoration: none;"><div class="stat-number" id="boarding-count">0</div><div class="stat-label">Pets boarding now</div></a>
+        <a class="stat-card background-red" href="staff-vaccinations.html" style="color: inherit; text-decoration: none;"><div class="stat-number" id="vaccination-count">0</div><div class="stat-label">Vaccinations due this week</div></a>
+      </div>
+      <div class="row-between" style="margin-bottom: 14px;">
+        <h3 style="margin: 0;">Applications waiting for you</h3>
+        <a class="small-text bold-text" href="staff-applications.html">See all applications →</a>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead><tr><th>Applicant</th><th>Pet</th><th>Home</th><th>Submitted</th><th>Status</th><th></th></tr></thead>
+          <tbody id="application-rows"></tbody>
+        </table>
+      </div>
+      <div class="grid-two" style="margin-top: 28px;">
+        <div class="card">
+          <h3>Boarding requests</h3>
+          <div id="boarding-requests"></div>
+        </div>
+        <div class="card">
+          <h3>Today’s care progress</h3>
+          <div id="care-progress"></div>
+          <a class="button button-white button-small" href="staff-care-log.html" style="margin-top: 14px;">Open care log</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/staff-dashboard.js"></script>
+</body>
+</html>

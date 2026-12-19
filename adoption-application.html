@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adoption application · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <div class="page-width" style="padding-top: 30px;">
+    <div class="breadcrumb">Adoption application</div>
+    <h1 style="font-size: 34px;" id="page-title">Let’s get your new friend home.</h1>
+
+    <div class="two-columns" style="grid-template-columns: 1fr 360px;">
+      <form id="application-form">
+        <div class="stepper" id="stepper"></div>
+        <div class="message-bar message-yellow hidden" id="already-applied-message"></div>
+
+        <div class="card" style="margin-bottom: 14px;" id="about-you-section">
+          <h3>About you</h3>
+          <div class="grid-two" style="margin-top: 14px;">
+            <div class="field"><label for="full-name">Full name</label><input type="text" id="full-name" required></div>
+            <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" required></div>
+            <div class="field"><label for="email">Email</label><input type="email" id="email" required></div>
+            <div class="field"><label for="address">Home address</label><input type="text" id="address" required></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 14px;" id="your-home-section">
+          <h3 style="margin: 0;">Your home</h3>
+          <p class="small-text light-text">Pulled from your match quiz — edit anything that has changed.</p>
+          <div class="grid-two" style="margin-top: 10px;">
+            <div class="field"><label for="home-type">Home type</label>
+              <select id="home-type"><option>Apartment</option><option>House with yard</option><option>House, no yard</option><option>Townhouse</option></select></div>
+            <div class="field"><label for="landlord-permission">Landlord permission</label>
+              <select id="landlord-permission"><option>Yes — letter attached</option><option>Owns home</option><option>Approval pending</option><option>No</option></select></div>
+            <div class="field"><label for="outdoor-space">Outdoor space</label>
+              <select id="outdoor-space"><option>Shared courtyard</option><option>Fenced back yard</option><option>Balcony</option><option>None</option></select></div>
+            <div class="field"><label for="household">Who lives with you?</label><input type="text" id="household" required></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 14px;" id="experience-section">
+          <h3>Experience &amp; references</h3>
+          <div class="field" style="margin-top: 14px;"><label for="experience">Tell us about pets you’ve cared for</label><textarea id="experience" required></textarea></div>
+          <div class="grid-two">
+            <div class="field"><label for="reference">Personal reference</label><input type="text" id="reference" placeholder="Name · phone" required></div>
+            <div class="field"><label for="vet-clinic">Vet clinic (optional)</label><input type="text" id="vet-clinic"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 14px;">
+          <h3>Meet-and-greet</h3>
+          <span class="field-label" id="visit-question">When could you visit?</span>
+          <div class="chip-list" id="visit-times"></div>
+        </div>
+
+        <label class="checkbox-row"><input type="checkbox" id="agree-home-check"> I agree to a home check and Pawberry’s adoption terms.</label>
+        <label class="checkbox-row"><input type="checkbox" id="email-updates" checked> Send me updates about my application by email.</label>
+        <div class="field-error hidden" id="error-message"></div>
+
+        <div class="row-between" style="margin-top: 16px;">
+          <button type="button" class="text-button" id="save-draft-button">Save draft</button>
+          <div class="row">
+            <a class="button button-white" href="#" id="back-button">Back</a>
+            <button type="submit" class="button">Continue to eligibility quiz <span id="arrow-icon"></span></button>
+          </div>
+        </div>
+      </form>
+
+      <aside class="stack" style="margin-top: 20px;">
+        <div class="card" style="padding: 14px;" id="pet-summary"></div>
+        <div class="card card-pink">
+          <h4>What happens next</h4>
+          <div class="stack small-text" style="margin-top: 14px;">
+            <div class="row" style="align-items: flex-start;"><span class="number-circle" style="width: 22px; height: 22px;">1</span><div><strong>Shelter review</strong><div class="light-text">Answer the shelter’s eligibility questions, then a staff member reviews within 1–3 days.</div></div></div>
+            <div class="row" style="align-items: flex-start;"><span class="number-circle" style="width: 22px; height: 22px;">2</span><div><strong>Meet-and-greet</strong><div class="light-text" id="meet-text">Spend time with your new friend at the shelter.</div></div></div>
+            <div class="row" style="align-items: flex-start;"><span class="number-circle" style="width: 22px; height: 22px;">3</span><div><strong>Adoption day</strong><div class="light-text">Sign the agreement, pay the fee and take your new friend home.</div></div></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/adoption-application.js"></script>
+</body>
+</html>

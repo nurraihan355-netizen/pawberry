@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boarding updates · Pawberry</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section style="background: var(--blue-soft); padding: 26px 0;">
+    <div class="page-width row-between">
+      <div class="row" style="gap: 20px;">
+        <div style="width: 80px; height: 80px; border-radius: 50%; overflow: hidden;" id="pet-picture"></div>
+        <div>
+          <div class="row" id="stay-badges"></div>
+          <h1 style="font-size: 30px; margin: 6px 0;" id="stay-title"></h1>
+          <p class="light-text" id="stay-dates"></p>
+        </div>
+      </div>
+      <div style="width: 290px;">
+        <div class="small-text light-text" style="text-align: right;" id="nights-text"></div>
+        <div class="progress-bar" style="margin: 6px 0 14px;"><div id="nights-bar"></div></div>
+        <button class="button button-white button-full" id="message-button">Message the shelter <span id="mail-icon"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-width" style="padding-top: 26px;">
+    <div id="top-message"></div>
+    <div class="two-columns" style="grid-template-columns: 1fr 380px;">
+      <div class="stack">
+        <div class="card">
+          <div class="row-between">
+            <div><h3 style="margin: 0;">Daily care log</h3><div class="small-text light-text" id="log-day-text"></div></div>
+            <div class="row" id="day-tabs"></div>
+          </div>
+          <div id="care-log-list"></div>
+        </div>
+        <div class="card">
+          <div class="row-between"><h3 style="margin: 0;">Photo updates</h3><span class="small-text light-text" id="photo-count"></span></div>
+          <div class="grid-three" id="photo-list" style="margin-top: 16px; gap: 14px;"></div>
+        </div>
+      </div>
+
+      <aside class="stack">
+        <div class="card">
+          <div class="row-between"><div class="row"><span id="shield-icon"></span><h3 style="margin: 0;">Health check</h3></div><span id="health-badge"></span></div>
+          <div class="small-text light-text" style="margin: 6px 0 4px;" id="health-date"></div>
+          <div id="health-details"></div>
+        </div>
+        <div class="card card-pink">
+          <h4>Your care instructions</h4>
+          <div class="stack small-text" id="instruction-list" style="margin-top: 10px;"></div>
+          <p class="small-text light-text" style="margin-top: 12px;">Staff see these on every care task.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/boarding-updates.js"></script>
+</body>
+</html>
